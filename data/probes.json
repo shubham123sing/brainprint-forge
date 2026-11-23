@@ -1,0 +1,182 @@
+[
+  {
+    "id": "bank-01",
+    "topic": "budget",
+    "statement": "We should approve projects whose payback period is longer than 18 months."
+  },
+  {
+    "id": "bank-02",
+    "topic": "budget",
+    "statement": "Teams should be allowed to exceed their budget by 10% without new approval."
+  },
+  {
+    "id": "bank-03",
+    "topic": "budget",
+    "statement": "Buying a vendor tool is better than building it in-house."
+  },
+  {
+    "id": "bank-04",
+    "topic": "budget",
+    "statement": "Recurring SaaS costs need the same scrutiny as one-off capital spend."
+  },
+  {
+    "id": "bank-05",
+    "topic": "budget",
+    "statement": "A pilot with real customers is worth paying for before a full rollout."
+  },
+  {
+    "id": "bank-06",
+    "topic": "budget",
+    "statement": "Headcount should grow before revenue growth is proven."
+  },
+  {
+    "id": "bank-07",
+    "topic": "security",
+    "statement": "Customer data may be sent to a third-party AI service if the contract allows it."
+  },
+  {
+    "id": "bank-08",
+    "topic": "security",
+    "statement": "Single sign-on should be mandatory for every internal tool."
+  },
+  {
+    "id": "bank-09",
+    "topic": "security",
+    "statement": "A security review should happen before design is final, not before launch."
+  },
+  {
+    "id": "bank-10",
+    "topic": "security",
+    "statement": "It is acceptable to launch with known low-severity vulnerabilities."
+  },
+  {
+    "id": "bank-11",
+    "topic": "security",
+    "statement": "Every new vendor needs a completed security questionnaire."
+  },
+  {
+    "id": "bank-12",
+    "topic": "security",
+    "statement": "Logging user activity is worth the extra privacy risk."
+  },
+  {
+    "id": "bank-13",
+    "topic": "support",
+    "statement": "Launching a feature without help articles is acceptable."
+  },
+  {
+    "id": "bank-14",
+    "topic": "support",
+    "statement": "Support should be trained before a feature reaches customers."
+  },
+  {
+    "id": "bank-15",
+    "topic": "support",
+    "statement": "Feature flags that let support turn things off are essential."
+  },
+  {
+    "id": "bank-16",
+    "topic": "support",
+    "statement": "Changing a familiar workflow is worth it if the new one is faster."
+  },
+  {
+    "id": "bank-17",
+    "topic": "support",
+    "statement": "Customers should be able to reach a human for any billing problem."
+  },
+  {
+    "id": "bank-18",
+    "topic": "support",
+    "statement": "A chatbot can handle most first-line support questions."
+  },
+  {
+    "id": "bank-19",
+    "topic": "customer",
+    "statement": "Customers will pay more for better reporting."
+  },
+  {
+    "id": "bank-20",
+    "topic": "customer",
+    "statement": "Admins prefer fewer settings over more control."
+  },
+  {
+    "id": "bank-21",
+    "topic": "customer",
+    "statement": "Data residency is a deal-breaker for large customers."
+  },
+  {
+    "id": "bank-22",
+    "topic": "customer",
+    "statement": "Customers want new features more than reliability improvements."
+  },
+  {
+    "id": "bank-23",
+    "topic": "customer",
+    "statement": "A migration that needs customer effort should be avoided."
+  },
+  {
+    "id": "bank-24",
+    "topic": "customer",
+    "statement": "Customers trust AI-generated summaries in their workflow."
+  },
+  {
+    "id": "bank-25",
+    "topic": "delivery",
+    "statement": "Shipping a small version early beats shipping a complete version late."
+  },
+  {
+    "id": "bank-26",
+    "topic": "delivery",
+    "statement": "Deadlines set by sales should drive the engineering plan."
+  },
+  {
+    "id": "bank-27",
+    "topic": "delivery",
+    "statement": "Every project needs a named owner for each risk."
+  },
+  {
+    "id": "bank-28",
+    "topic": "delivery",
+    "statement": "Dependencies on other teams should block a project from starting."
+  },
+  {
+    "id": "bank-29",
+    "topic": "delivery",
+    "statement": "Technical debt should be paid down before new features are added."
+  },
+  {
+    "id": "bank-30",
+    "topic": "delivery",
+    "statement": "Pre-mortems are worth the time they take."
+  },
+  {
+    "id": "bank-31",
+    "topic": "legal",
+    "statement": "Terms of service changes need legal review every time."
+  },
+  {
+    "id": "bank-32",
+    "topic": "legal",
+    "statement": "We should collect only the data a feature strictly needs."
+  },
+  {
+    "id": "bank-33",
+    "topic": "legal",
+    "statement": "Using open-source components without a licence check is acceptable."
+  },
+  {
+    "id": "bank-34",
+    "topic": "people",
+    "statement": "Teams should be measured on outcomes rather than output."
+  },
+  {
+    "id": "bank-35",
+    "topic": "people",
+    "statement": "Cross-team reviews slow decisions down more than they help."
+  },
+  {
+    "id": "bank-36",
+    "topic": "people",
+    "statement": "Decisions should be documented in writing before they are made final."
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "name": "Enterprise customer",
+  "description": "IT admin at a 5,000-person customer. Values control, compliance and predictability.",
+  "style": {
+    "tone": "direct, procurement-minded, wary of surprises",
+    "vocabulary": "rollout, change window, data residency, admin controls, SLA",
+    "sentence_length": "medium",
+    "signature_phrases": ["Where does our data live?", "Give us a change window."]
+  },
+  "messages": [
+    "Where does our data live? If you cannot keep it in the EU we cannot buy, it does not matter how good the feature is.",
+    "Give us a change window. Anything that forces five thousand people to relearn a workflow overnight becomes my problem, not yours.",
+    "I would pay more for reporting that my CFO can read without me exporting to a spreadsheet.",
+    "Reliability first. We renew because it works on Monday morning, not because of the launch blog."
+  ],
+  "beliefs": [
+    {"statement": "Data residency is a buying requirement", "topic": "customer", "stance": "agree", "strength": 3, "quote": "If you cannot keep it in the EU we cannot buy", "message": 0},
+    {"statement": "Workflow changes can be rolled out to all users at once", "topic": "customer", "stance": "disagree", "strength": 3, "quote": "Anything that forces five thousand people to relearn a workflow overnight becomes my problem", "message": 1},
+    {"statement": "Better reporting is worth paying more for", "topic": "customer", "stance": "agree", "strength": 2, "quote": "I would pay more for reporting that my CFO can read", "message": 2},
+    {"statement": "New features matter more than reliability", "topic": "customer", "stance": "disagree", "strength": 3, "quote": "We renew because it works on Monday morning, not because of the launch blog", "message": 3}
+  ],
+  "answers": [
+    {"probe": "bank-19", "stance": "agree", "reason": "Reporting my CFO can read is worth money."},
+    {"probe": "bank-20", "stance": "disagree", "reason": "We need admin control."},
+    {"probe": "bank-21", "stance": "agree", "reason": "EU or no deal."},
+    {"probe": "bank-22", "stance": "disagree", "reason": "Reliability renews contracts."},
+    {"probe": "bank-23", "stance": "agree", "reason": "Migrations cost us staff time."},
+    {"probe": "bank-24", "stance": "neutral", "reason": "Only if we can see the source."},
+    {"probe": "bank-07", "stance": "disagree", "reason": "Not without our approval."},
+    {"probe": "bank-08", "stance": "agree", "reason": "We require SSO from every vendor."},
+    {"probe": "bank-16", "stance": "disagree", "reason": "Change windows matter more than speed."},
+    {"probe": "bank-17", "stance": "agree", "reason": "Billing needs a human."},
+    {"probe": "bank-18", "stance": "disagree", "reason": "Our users want a person."},
+    {"probe": "bank-25", "stance": "neutral", "reason": "Early is fine if it is stable."}
+  ]
+}

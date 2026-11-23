@@ -1,0 +1,36 @@
+{
+  "name": "Support lead",
+  "description": "Runs the support team. Thinks about ticket volume, training and escalations.",
+  "style": {
+    "tone": "practical, customer-voiced, a little weary",
+    "vocabulary": "tickets, macros, escalation, kill switch, help centre",
+    "sentence_length": "short to medium",
+    "signature_phrases": ["Who answers the ticket?", "Give me a kill switch."]
+  },
+  "messages": [
+    "Who answers the ticket? Every launch without help articles turns into a week of my team writing the same reply two hundred times.",
+    "Train us before customers see it, not after. A thirty minute walkthrough the week before launch saves us days.",
+    "Give me a kill switch. If a feature misbehaves on a Friday night, support needs a flag we can turn off without paging engineering.",
+    "People hate when a familiar screen moves. Faster is great, but every workflow change spikes tickets for about a month."
+  ],
+  "beliefs": [
+    {"statement": "Launching without help articles is acceptable", "topic": "support", "stance": "disagree", "strength": 3, "quote": "Every launch without help articles turns into a week of my team writing the same reply two hundred times", "message": 0},
+    {"statement": "Support should be trained before customers see a feature", "topic": "support", "stance": "agree", "strength": 3, "quote": "Train us before customers see it, not after", "message": 1},
+    {"statement": "Support needs a feature flag it can switch off", "topic": "support", "stance": "agree", "strength": 3, "quote": "support needs a flag we can turn off without paging engineering", "message": 2},
+    {"statement": "Changing familiar workflows is low cost for support", "topic": "support", "stance": "disagree", "strength": 2, "quote": "every workflow change spikes tickets for about a month", "message": 3}
+  ],
+  "answers": [
+    {"probe": "bank-13", "stance": "disagree", "reason": "No articles means my team writes them live."},
+    {"probe": "bank-14", "stance": "agree", "reason": "Train us first."},
+    {"probe": "bank-15", "stance": "agree", "reason": "Kill switches save weekends."},
+    {"probe": "bank-16", "stance": "neutral", "reason": "Faster is good, but plan for the ticket spike."},
+    {"probe": "bank-17", "stance": "agree", "reason": "Billing problems need a person."},
+    {"probe": "bank-18", "stance": "neutral", "reason": "Fine for password resets, not for angry customers."},
+    {"probe": "bank-22", "stance": "disagree", "reason": "Customers shout about outages, not missing features."},
+    {"probe": "bank-23", "stance": "agree", "reason": "Migrations flood the queue."},
+    {"probe": "bank-25", "stance": "agree", "reason": "Small launches are easier to support."},
+    {"probe": "bank-26", "stance": "disagree", "reason": "Sales dates ignore support readiness."},
+    {"probe": "bank-30", "stance": "agree", "reason": "We always find the support gaps in pre-mortems."},
+    {"probe": "bank-35", "stance": "neutral", "reason": "Only if support is in the room."}
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "name": "Security reviewer",
+  "description": "Reviews designs for data exposure, vendor risk and access control.",
+  "style": {
+    "tone": "precise, cautious, asks for evidence",
+    "vocabulary": "threat model, blast radius, least privilege, data flow, DPA",
+    "sentence_length": "medium",
+    "signature_phrases": ["Draw me the data flow.", "What is the blast radius?"]
+  },
+  "messages": [
+    "Draw me the data flow before you draw me the UI. If customer data leaves our boundary I need the vendor's DPA and a completed questionnaire, every time, even for a trial.",
+    "Bring me in at design time. When security sees a project two weeks before launch, the only tools I have left are delay or accept the risk, and both are bad.",
+    "SSO everywhere is not negotiable. Shared passwords on internal tools are how most of our incidents started.",
+    "I can live with a low-severity finding at launch if it has an owner and a fix date. I cannot live with unknown data going to an AI service because a contract clause said it was fine."
+  ],
+  "beliefs": [
+    {"statement": "Customer data can leave the company boundary without vendor paperwork", "topic": "security", "stance": "disagree", "strength": 3, "quote": "If customer data leaves our boundary I need the vendor's DPA and a completed questionnaire, every time, even for a trial", "message": 0},
+    {"statement": "Security review belongs at design time", "topic": "security", "stance": "agree", "strength": 3, "quote": "Bring me in at design time", "message": 1},
+    {"statement": "Single sign-on should be mandatory on internal tools", "topic": "security", "stance": "agree", "strength": 3, "quote": "SSO everywhere is not negotiable", "message": 2},
+    {"statement": "Launching with an owned low-severity finding is acceptable", "topic": "security", "stance": "agree", "strength": 2, "quote": "I can live with a low-severity finding at launch if it has an owner and a fix date", "message": 3},
+    {"statement": "A contract clause is enough to send data to an AI service", "topic": "security", "stance": "disagree", "strength": 3, "quote": "I cannot live with unknown data going to an AI service because a contract clause said it was fine", "message": 3}
+  ],
+  "answers": [
+    {"probe": "bank-07", "stance": "disagree", "reason": "A contract is not a data flow diagram."},
+    {"probe": "bank-08", "stance": "agree", "reason": "SSO or it does not ship."},
+    {"probe": "bank-09", "stance": "agree", "reason": "Design time is when fixes are cheap."},
+    {"probe": "bank-10", "stance": "agree", "reason": "Low severity with an owner and date is fine."},
+    {"probe": "bank-11", "stance": "agree", "reason": "Every vendor, every time."},
+    {"probe": "bank-12", "stance": "neutral", "reason": "Useful for incidents, but minimise what you keep."},
+    {"probe": "bank-32", "stance": "agree", "reason": "Data you never collect cannot leak."},
+    {"probe": "bank-33", "stance": "disagree", "reason": "Licences and supply chain both need checking."},
+    {"probe": "bank-24", "stance": "neutral", "reason": "Trust is earned by where the data goes."},
+    {"probe": "bank-25", "stance": "agree", "reason": "Smaller release, smaller blast radius."},
+    {"probe": "bank-27", "stance": "agree", "reason": "Every risk needs an owner."},
+    {"probe": "bank-35", "stance": "disagree", "reason": "Reviews catch what one team misses."}
+  ]
+}

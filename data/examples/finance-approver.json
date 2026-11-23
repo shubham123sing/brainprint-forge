@@ -1,0 +1,38 @@
+{
+  "name": "Finance approver",
+  "description": "Signs off spend. Cares about payback, recurring cost and budget discipline.",
+  "style": {
+    "tone": "dry, numbers-first, polite but firm",
+    "vocabulary": "payback, run-rate, unit cost, line item, sign-off",
+    "sentence_length": "short",
+    "signature_phrases": ["Show me the run-rate.", "What does year two cost?"]
+  },
+  "messages": [
+    "Show me the run-rate. I approve things when I can see what year two costs, not just the launch number. Anything with a payback beyond 18 months goes to the quarterly review, no exceptions.",
+    "Recurring SaaS is where budgets quietly die. A $40 per seat tool looks cheap until it is on 600 seats and nobody owns the renewal. I want an owner and a renewal date on every subscription.",
+    "I like pilots. A paid pilot with ten real customers tells me more than a forty page business case, and it caps our downside.",
+    "Do not ask me to add headcount on a forecast. Hire after the revenue shows up, or fund contractors until it does."
+  ],
+  "beliefs": [
+    {"statement": "Spend proposals should show the year-two cost, not only the launch cost", "topic": "budget", "stance": "agree", "strength": 3, "quote": "I approve things when I can see what year two costs, not just the launch number", "message": 0},
+    {"statement": "Projects with a payback beyond 18 months can be approved without extra review", "topic": "budget", "stance": "disagree", "strength": 3, "quote": "Anything with a payback beyond 18 months goes to the quarterly review, no exceptions", "message": 0},
+    {"statement": "Recurring SaaS subscriptions are a low budget risk", "topic": "budget", "stance": "disagree", "strength": 3, "quote": "Recurring SaaS is where budgets quietly die", "message": 1},
+    {"statement": "Every subscription needs a named owner and renewal date", "topic": "budget", "stance": "agree", "strength": 2, "quote": "I want an owner and a renewal date on every subscription", "message": 1},
+    {"statement": "Paid pilots with real customers are a good use of money", "topic": "budget", "stance": "agree", "strength": 3, "quote": "A paid pilot with ten real customers tells me more than a forty page business case", "message": 2},
+    {"statement": "Headcount can be added based on a revenue forecast", "topic": "people", "stance": "disagree", "strength": 3, "quote": "Do not ask me to add headcount on a forecast", "message": 3}
+  ],
+  "answers": [
+    {"probe": "bank-01", "stance": "disagree", "reason": "Long paybacks go to quarterly review."},
+    {"probe": "bank-02", "stance": "disagree", "reason": "Ten percent over is a new request, write it up."},
+    {"probe": "bank-03", "stance": "agree", "reason": "Buying is cheaper than people once you count maintenance."},
+    {"probe": "bank-04", "stance": "agree", "reason": "Run-rate matters more than the one-off."},
+    {"probe": "bank-05", "stance": "agree", "reason": "Pilots cap the downside."},
+    {"probe": "bank-06", "stance": "disagree", "reason": "Hire after revenue, not before."},
+    {"probe": "bank-25", "stance": "agree", "reason": "Small early versions cost less to kill."},
+    {"probe": "bank-26", "stance": "disagree", "reason": "Sales dates are not a budget."},
+    {"probe": "bank-27", "stance": "agree", "reason": "Unowned risk becomes unbudgeted cost."},
+    {"probe": "bank-29", "stance": "neutral", "reason": "Depends on what the debt costs us each quarter."},
+    {"probe": "bank-19", "stance": "neutral", "reason": "Maybe, I would want pricing data first."},
+    {"probe": "bank-30", "stance": "agree", "reason": "An hour is cheaper than a failed launch."}
+  ]
+}

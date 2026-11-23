@@ -1,0 +1,228 @@
+modules:
+  # ---------- Confluence ----------
+  confluence:globalPage:
+    - key: brainprint-library
+      resource: library
+      resolver:
+        function: resolver
+      render: native
+      title: BrainPrint Brain Library
+      route: brainprint-library
+      icon: resource:assets;brain.svg
+  confluence:contentBylineItem:
+    - key: brainprint-ask-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Ask the panel
+      tooltip: Rehearse how stakeholder role-brains will react to this page
+      icon: resource:assets;brain.svg
+      viewportContainer: modal
+
+  # ---------- Jira ----------
+  jira:issuePanel:
+    - key: brainprint-epic-premortem
+      resource: epic
+      resolver:
+        function: resolver
+      render: native
+      title: Epic pre-mortem
+      icon: resource:assets;brain.svg
+  jira:globalPage:
+    - key: brainprint-library-jira
+      resource: library
+      resolver:
+        function: resolver
+      render: native
+      title: BrainPrint Brain Library
+      icon: resource:assets;brain.svg
+
+  # ---------- Rovo ----------
+  rovo:agent:
+    - key: brainprint-panel
+      name: BrainPrint Panel
+      description: Rehearse how stakeholder role-brains will react to a page or epic,
+        with cited quotes and measured accuracy.
+      icon: resource:assets;brain.svg
+      prompt: resource:agent-prompts;brainprint-panel.txt
+      conversationStarters:
+        - Ask the stakeholder panel about this page
+        - Which brains do we have, and how accurate are they?
+        - Run a pre-mortem on this epic
+      actions:
+        - list-brains
+        - get-brain-beliefs
+        - start-panel
+        - get-panel-result
+        - post-panel-comment
+        - predict-stance
+      skills:
+        - ask-stakeholder-panel
+  rovo:skill:
+    - key: ask-stakeholder-panel
+      source:
+        dir: skills/ask-stakeholder-panel
+      dependencies:
+        tools:
+          - list-brains
+          - start-panel
+          - get-panel-result
+  action:
+    - key: list-brains
+      name: List brains
+      function: act-list-brains
+      actionVerb: GET
+      description: |
+        List the stakeholder brains in BrainPrint with their kind, number of beliefs, measured
+        prediction accuracy, majority baseline, number of checks and whether they are weak/unproven.
+    - key: get-brain-beliefs
+      name: Get brain beliefs
+      function: act-get-beliefs
+      actionVerb: GET
+      description: |
+        Get up to 10 stored beliefs of one brain, each with its stance, strength and the verbatim
+        quote it came from. Optionally filter by a topic keyword.
+      inputs:
+        brainName:
+          title: Brain name
+          type: string
+          required: true
+          description: Name of the brain, for example "Finance approver"
+        topic:
+          title: Topic
+          type: string
+          required: false
+          description: Optional keyword to filter beliefs, for example "budget"
+    - key: start-panel
+      name: Start stakeholder panel
+      function: act-start-panel
+      actionVerb: TRIGGER
+      description: |
+        Start a stakeholder panel run about the current Confluence page or Jira epic. Returns a
+        panelId. The run takes 30-90 seconds; fetch the result with get-panel-result.
+      inputs:
+        question:
+          title: Question
+          type: string
+          required: true
+          description: The question to put to the panel, for example "How will these
+            stakeholders react to this proposal?"
+        brainNames:
+          title: Brain names
+          type: string
+          required: false
+          description: Comma-separated brain names. If empty, the 4 most accurate brains
+            are used.
+    - key: get-panel-result
+      name: Get panel result
+      function: act-get-result
+      actionVerb: GET
+      description: |
+        Get the status or the full result of a panel run: each brain's reaction, what it says,
+        concerns, cited belief quotes and accuracy, plus the synthesis.
+      inputs:
+        panelId:
+          title: Panel id
+          type: string
+          required: true
+          description: The panelId returned by start-panel
+    - key: post-panel-comment
+      name: Post panel result as comment
+      function: act-post-comment
+      actionVerb: CREATE
+      description: |
+        Post a finished panel result as a comment on the Confluence page or Jira issue it is about.
+        Only use when the user explicitly asks to post.
+      inputs:
+        panelId:
+          title: Panel id
+          type: string
+          required: true
+          description: The panelId of a finished panel run
+    - key: predict-stance
+      name: Predict stance
+      function: act-predict
+      actionVerb: GET
+      description: |
+        Predict whether one brain would agree, be neutral or disagree with a statement, using only
+        its stored beliefs, and return the quotes used. Does not store anything.
+      inputs:
+        brainName:
+          title: Brain name
+          type: string
+          required: true
+          description: Name of the brain
+        statement:
+          title: Statement
+          type: string
+          required: true
+          description: The statement to predict a stance on
+
+  # ---------- Async ----------
+  consumer:
+    - key: brainprint-jobs-consumer
+      queue: brainprint-jobs
+      function: jobs
+  trigger:
+    - key: brainprint-installed
+      function: on-install
+      events:
+        - avi:forge:installed:app
+        - avi:forge:upgraded:app
+
+  # ---------- Storage + LLM ----------
+  sql:
+    - key: main
+      engine: mysql
+  llm:
+    - key: brainprint-llm
+      model:
+        - claude
+
+  # ---------- Functions ----------
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: jobs
+      handler: consumer.handler
+      timeoutSeconds: 900
+    - key: on-install
+      handler: index.onInstall
+    - key: act-list-brains
+      handler: actions.listBrains
+    - key: act-get-beliefs
+      handler: actions.getBrainBeliefs
+    - key: act-start-panel
+      handler: actions.startPanel
+    - key: act-get-result
+      handler: actions.getPanelResult
+    - key: act-post-comment
+      handler: actions.postPanelComment
+    - key: act-predict
+      handler: actions.predictStance
+
+resources:
+  - key: library
+    path: src/frontend/library.jsx
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: epic
+    path: src/frontend/epic.jsx
+  - key: assets
+    path: static/assets
+  - key: agent-prompts
+    path: static/prompts
+
+permissions:
+  scopes:
+    - storage:app
+    - read:page:confluence
+    - write:comment:confluence
+    - read:jira-work
+    - write:jira-work
+
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/8ab484a3-b9e6-41eb-8cbd-ce600c15a248
