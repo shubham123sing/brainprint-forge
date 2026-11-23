@@ -72,7 +72,7 @@ For Codegeist 2026 it was rebuilt from scratch as a Forge app after Oct 27, 2026
 modules; see the dated commits).
 
 ## Checklist
-- [ ] `forge deploy -e production`; share link created in the developer console
+- [x] `forge deploy -e production`; share link created (INSTALL_LINK.txt, kept out of git)
 - [ ] Installed from the link on a second, clean site; full demo run there
 - [ ] Video < 5 min (target 4:30), public on YouTube, English, with the Rovo segment
 - [ ] README judge steps pasted into the Devpost "installation instructions" field
