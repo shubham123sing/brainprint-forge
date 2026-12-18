@@ -223,6 +223,13 @@ permissions:
     - write:jira-work
 
 app:
+  rovo:
+    tag: bprint
+    description: Rehearse how stakeholder role-brains react to a page or epic, with cited quotes
+    keywords:
+      - stakeholders
+      - pre-mortem
+      - review
   runtime:
     name: nodejs24.x
   id: ari:cloud:ecosystem::app/8ab484a3-b9e6-41eb-8cbd-ce600c15a248

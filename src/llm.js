@@ -29,6 +29,12 @@ export function makeCompleter({ model, maxTokens = 1200, usage }) {
         if (res.choices?.[0]?.finish_reason === 'length') console.warn(`LLM output hit max_completion_tokens=${maxTokens} (${model})`);
         return contentToText(res.choices?.[0]?.message?.content);
       } catch (e) {
+        // Hourly Forge LLMs usage quota (changelog 17 Dec 2026): retrying within the hour won't help.
+        if (/FORGE_LLMS_USAGE_QUOTA_EXCEEDED|usage quota/i.test(`${e?.code ?? ''} ${e?.message ?? ''}`)) {
+          throw new LlmUnavailableError(
+            'The hourly AI usage quota for this app has been reached. Please try again after the start of the next hour (UTC).'
+          );
+        }
         if (isRateLimit(e) && attempt < 4) {
           await sleep(delay);
           delay *= 2;

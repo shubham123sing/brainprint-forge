@@ -4,7 +4,7 @@ import * as db from './db/repo.js';
 import { runMigrations } from './db/schema.js';
 import { SCHEMA_VERSION, EVIDENCE_K, MAX_BELIEFS_LOADED } from './config.js';
 import { getSettings, setJob, seedExamples, runCrossValidation, enqueue } from './service.js';
-import { makeCompleter } from './llm.js';
+import { makeCompleter, LlmUnavailableError } from './llm.js';
 import { callJson } from './core/json.js';
 import { selectEvidence, aliasBeliefs, makeAliases } from './core/evidence.js';
 import { accuracyStats } from './core/accuracy.js';
@@ -18,6 +18,15 @@ export async function handler(event) {
       case 'MIGRATE':
         await runMigrations();
         await kvs.set('schema:version', SCHEMA_VERSION);
+        // First install: load the 4 labelled example brains so a fresh site (e.g. a judge's)
+        // never opens to an empty app. Runs once per installation.
+        if (!(await kvs.get('seed:auto')) && (await db.listBrains()).length === 0) {
+          await kvs.set('seed:auto', Date.now());
+          await setJob('seed', { status: 'running' });
+          const created = await seedExamples('app');
+          for (const id of created) await enqueue({ type: 'CROSS_VALIDATE', brainId: id });
+          await setJob('seed', { status: 'done', created: created.length });
+        }
         return;
       case 'SEED_EXAMPLES': {
         await setJob('seed', { status: 'running' });
@@ -92,6 +101,7 @@ export async function runPanel(panelId) {
         citations: value.cited_belief_ids.map((id) => ({ id, quote: byId.get(id)?.quote ?? '' })),
       });
     } catch (e) {
+      if (e instanceof LlmUnavailableError) throw e; // quota / AI not enabled: fail the whole panel with this message
       console.error(`Panel ${panelId}: brain ${brain.name} failed`, e);
       await db.insertResponse({ panel_id: panelId, brain_id: brain.id, error: truncate(e.message, 300), accuracy_snapshot: stats });
     }

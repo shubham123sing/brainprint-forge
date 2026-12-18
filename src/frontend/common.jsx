@@ -43,7 +43,7 @@ export function AccuracyBadge({ stats }) {
       <Lozenge appearance={stats.weak ? 'moved' : 'success'}>
         {`${pct(stats.accuracy)} vs ${pct(stats.baseline)} baseline`}
       </Lozenge>
-      <Badge>{stats.checks}</Badge>
+      <Text>{`${stats.correct ?? Math.round(stats.accuracy * stats.checks)}/${stats.checks} correct`}</Text>
       {stats.weak ? <Lozenge appearance="removed">{`weak · ${stats.reason}`}</Lozenge> : null}
     </Inline>
   );
